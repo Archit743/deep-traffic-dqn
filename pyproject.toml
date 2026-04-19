@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "traffic-rl"
+version = "0.1.0"
+description = "Deep reinforcement learning toolkit for adaptive traffic signal control."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Traffic RL Project" }]
+dependencies = [
+    "gymnasium>=0.29",
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "pyyaml>=6.0",
+    "torch>=2.2",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+dashboard = [
+    "streamlit>=1.35",
+]
+
+[project.scripts]
+traffic-rl-train = "traffic_rl.training.train:main"
+traffic-rl-evaluate = "traffic_rl.evaluation.evaluate:main"
+traffic-rl-visualize = "traffic_rl.evaluation.visualize:main"
+traffic-rl-dashboard = "traffic_rl.dashboard.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

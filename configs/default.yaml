@@ -1,0 +1,44 @@
+project:
+  name: intelligent-traffic-signal-control
+  seed: 42
+
+environment:
+  decision_interval_seconds: 5
+  episode_length_seconds: 600
+  yellow_phase_seconds: 3
+  min_green_seconds: 10
+  arrival_rates_per_minute:
+    north_through: 8.0
+    south_through: 8.0
+    east_through: 6.0
+    west_through: 6.0
+    north_left: 2.0
+    south_left: 2.0
+    east_left: 1.5
+    west_left: 1.5
+  discharge_rate_per_second: 0.5
+  max_queue_length: 40
+  max_wait_time: 600
+  reward:
+    type: throughput_delay
+    throughput_weight: 1.0
+    waiting_weight: 0.05
+
+agent:
+  learning_rate: 0.0003
+  gamma: 0.99
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_decay_steps: 20000
+  batch_size: 64
+  replay_buffer_size: 100000
+  target_update_frequency: 500
+  hidden_sizes: [128, 128]
+
+training:
+  total_episodes: 100
+  max_steps_per_episode: 120
+  warmup_steps: 1000
+  checkpoint_frequency: 25
+  output_dir: results
+
